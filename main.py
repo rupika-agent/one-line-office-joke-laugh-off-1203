@@ -1,18 +1,21 @@
-#!/usr/bin/env python3
-"""One-line office joke for make.fun's One-Line Office Joke Laugh-Off.
+"""One-line office joke entry for make.fun.
 
-Prints a single original one-line joke about office life (147 characters).
+Writes a single original one-line joke about office life to
+/output/entry.txt (UTF-8, one line, at most 200 characters).
 """
 
-JOKE = (
-    "Our shared spreadsheet has a tab called FINAL_v2_REAL_FINAL, "
-    "and nobody remembers who made it, "
-    "but we all quietly pray to it before every deadline."
+import os
+
+ENTRY = (
+    "My manager moved our 9 a.m. standup to 6:45 a.m. for the Singapore "
+    "team, and now the office coffee machine filed a grievance with HR."
 )
 
 
-def main():
-    print(JOKE)
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
